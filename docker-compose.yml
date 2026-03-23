@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mytube:
+    build: .
+    container_name: mytube
+    ports:
+      - "${EXTERNAL_PORT:-8080}:${INTERNAL_PORT:-5000}"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-please-change-this-secret-key}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
+      - APP_NAME=${APP_NAME:-MyTube}
+      - BASE_URL=${BASE_URL:-http://localhost:8080}
+      - INTERNAL_PORT=${INTERNAL_PORT:-5000}
+    volumes:
+      - ./data:/app/data
+      - ./static/videos:/app/static/videos
+      - ./static/thumbnails:/app/static/thumbnails
+    restart: unless-stopped
+    networks:
+      - mytube-network
+
+networks:
+  mytube-network:
+    driver: bridge

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ video.title }} - Watch{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <div class="row">
+        <div class="col-12 mb-3">
+            <a href="/" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to Videos
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">{{ video.title }}</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="ratio ratio-16x9 mb-4">
+                <video controls class="rounded" style="background: #000;">
+                    <source src="/static/videos/{{ video.filename }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            {% if video.description %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Description</h5>
+                    <p class="card-text" style="white-space: pre-wrap;">{{ video.description }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-3 text-muted">Video Information</h6>
+                    <ul class="list-unstyled">
+                        {% if video.duration %}
+                        <li class="mb-2">
+                            <i class="bi bi-clock text-primary"></i>
+                            <strong>Duration:</strong> {{ (video.duration // 60) }}:{{ '%02d'|format(video.duration % 60) }}
+                        </li>
+                        {% endif %}
+                        <li class="mb-2">
+                            <i class="bi bi-calendar-plus text-primary"></i>
+                            <strong>Added:</strong> {{ video.added_date.strftime('%Y-%m-%d') }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
